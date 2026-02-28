@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spectrum Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Spectrum <span>Gallery</span></h1>
+            <p class="subtitle">Curated collections for the modern eye</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Filter Navigation -->
+        <nav class="filter-nav">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="nature">Nature</button>
+            <button class="filter-btn" data-filter="architecture">Architecture</button>
+            <button class="filter-btn" data-filter="people">People</button>
+            <button class="filter-btn" data-filter="tech">Technology</button>
+        </nav>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="gallery">
+            <!-- Images are grouped by category for demonstration -->
+            
+            <!-- Nature -->
+            <div class="gallery-item" data-category="nature">
+                <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nature">
+                <div class="overlay">
+                    <div class="text">
+                        <h3>Misty Mountains</h3>
+                        <p>Nature</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-expand"></i></div>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Forest">
+                <div class="overlay">
+                    <div class="text">
+                        <h3>Deep Forest</h3>
+                        <p>Nature</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-expand"></i></div>
+                </div>
+            </div>
+
+            <!-- Architecture -->
+            <div class="gallery-item" data-category="architecture">
+                <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Building">
+                <div class="overlay">
+                    <div class="text">
+                        <h3>Modern Glass</h3>
+                        <p>Architecture</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-expand"></i></div>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="architecture">
+                <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Old Building">
+                <div class="overlay">
+                    <div class="text">
+                        <h3>Classic Stone</h3>
+                        <p>Architecture</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-expand"></i></div>
+                </div>
+            </div>
+
+            <!-- People -->
+            <div class="gallery-item" data-category="people">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Portrait">
+                <div class="overlay">
+                    <div class="text">
+                        <h3>Woman Portrait</h3>
+                        <p>People</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-expand"></i></div>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="people">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Man">
+                <div class="overlay">
+                    <div class="text">
+                        <h3>Man Profile</h3>
+                        <p>People</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-expand"></i></div>
+                </div>
+            </div>
+
+            <!-- Tech -->
+            <div class="gallery-item" data-category="tech">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chip">
+                <div class="overlay">
+                    <div class="text">
+                        <h3>Microchip</h3>
+                        <p>Technology</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-expand"></i></div>
+                </div>
+            </div>
+            
+             <div class="gallery-item" data-category="tech">
+                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Coding">
+                <div class="overlay">
+                    <div class="text">
+                        <h3>Code Screen</h3>
+                        <p>Technology</p>
+                    </div>
+                    <div class="icon"><i class="fas fa-expand"></i></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="close-btn">&times;</span>
+        <div class="lightbox-content">
+            <img src="" alt="Enlarged image" id="lightbox-img">
+            <div class="caption-container">
+                <h3 id="lightbox-title"></h3>
+                <p id="lightbox-category"></p>
+            </div>
+        </div>
+        <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+        <a class="next" onclick="changeSlide(1)">&#10095;</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Spectrum Gallery. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

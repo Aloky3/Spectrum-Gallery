@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator with History</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Calculator Section -->
+        <div class="calculator">
+            <div class="display">
+                <input type="text" id="display" placeholder="0" readonly>
+                <div class="preview" id="preview"></div>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn operator" onclick="clearDisplay()">AC</button>
+                <button class="btn operator" onclick="deleteLast()">DEL</button>
+                <button class="btn operator" onclick="appendOperator('%')">%</button>
+                <button class="btn operator accent" onclick="appendOperator('/')">÷</button>
+                
+                <button class="btn number" onclick="appendNumber('7')">7</button>
+                <button class="btn number" onclick="appendNumber('8')">8</button>
+                <button class="btn number" onclick="appendNumber('9')">9</button>
+                <button class="btn operator accent" onclick="appendOperator('*')">×</button>
+                
+                <button class="btn number" onclick="appendNumber('4')">4</button>
+                <button class="btn number" onclick="appendNumber('5')">5</button>
+                <button class="btn number" onclick="appendNumber('6')">6</button>
+                <button class="btn operator accent" onclick="appendOperator('-')">−</button>
+                
+                <button class="btn number" onclick="appendNumber('1')">1</button>
+                <button class="btn number" onclick="appendNumber('2')">2</button>
+                <button class="btn number" onclick="appendNumber('3')">3</button>
+                <button class="btn operator accent" onclick="appendOperator('+')">+</button>
+                
+                <button class="btn number zero" onclick="appendNumber('0')">0</button>
+                <button class="btn number" onclick="appendDecimal('.')">.</button>
+                <button class="btn equal" onclick="calculate()">=</button>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="history-panel" id="historyPanel">
+            <div class="history-header">
+                <h2><i class="fas fa-history"></i> History</h2>
+                <div class="history-actions">
+                    <button onclick="toggleHistory()" class="toggle-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button onclick="clearHistory()" class="clear-history-btn" title="Clear History">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="history-list" id="historyList">
+                <!-- History items will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
